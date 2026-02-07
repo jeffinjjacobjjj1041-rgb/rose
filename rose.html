@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine Surprise</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top,#ff4d6d,#ff758f,#ffc2d1);
+}
+
+/* Scene */
+.scene{position:relative;text-align:center;}
+
+/* Gift Box */
+.gift-box{
+    width:140px;height:140px;
+    background:linear-gradient(145deg,#ff1e56,#ff758f);
+    border-radius:20px;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    z-index:2;
+    transition:opacity .6s ease, transform .6s ease;
+}
+
+.lid{
+    width:160px;height:45px;
+    background:linear-gradient(145deg,#ff4d6d,#ff8fab);
+    border-radius:15px;
+    position:absolute;
+    top:-35px;left:-10px;
+    transition:transform .9s cubic-bezier(.2,.8,.2,1);
+    z-index:3;
+}
+
+.ribbon-v,.ribbon-h{position:absolute;background:#fff0f3;}
+.ribbon-v{width:20px;height:100%;left:50%;transform:translateX(-50%);}
+.ribbon-h{height:20px;width:100%;top:50%;transform:translateY(-50%);}
+
+/* Surprise */
+.surprise{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%) scale(.4);
+    opacity:0;
+    transition:all 1s ease;
+    z-index:1;
+}
+
+.surprise img{
+    width:min(70vw,320px);
+    filter:drop-shadow(0 0 20px #ff4d6d);
+}
+
+.surprise h1{
+    color:white;
+    font-size:clamp(1.6rem,4vw,2.5rem);
+    margin-top:15px;
+    white-space:nowrap; /* 👈 single line */
+    text-shadow:0 0 15px #ff1e56;
+}
+
+/* Open State */
+.open .lid{
+    transform:translateY(-140px) rotate(-25deg);
+}
+
+.open .gift-box{
+    opacity:0;
+    transform:scale(.6);
+    pointer-events:none;
+}
+
+.open .surprise{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+}
+
+/* Petals */
+.petal{
+    position:absolute;
+    width:18px;height:18px;
+    border-radius:50% 0 50% 50%;
+    transform:rotate(45deg);
+    opacity:0;
+    animation:burst 3s forwards;
+}
+
+@keyframes burst{
+    0%{opacity:1;transform:translate(0,0);}
+    100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene">
+    <div class="gift-box" onclick="openGift()">
+        <div class="lid"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+    </div>
+
+    <div class="surprise">
+        <img src="rose.png" alt="Rose Bouquet">
+        <h1>🌹 Happy Rose Day 🌹</h1>
+    </div>
+</div>
+
+<script>
+function openGift(){
+    document.getElementById("scene").classList.add("open");
+    createPetals();
+}
+
+function createPetals(){
+    for(let i=0;i<35;i++){
+        let petal=document.createElement("div");
+        petal.className="petal";
+        petal.style.background="radial-gradient(circle,#ffd6e0,#ff4d6d)";
+        petal.style.left="50%";
+        petal.style.top="45%";
+        petal.style.setProperty('--x',(Math.random()*600-300)+'px');
+        petal.style.setProperty('--y',(Math.random()*-500)+'px');
+        document.body.appendChild(petal);
+        setTimeout(()=>petal.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
